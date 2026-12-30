@@ -702,4 +702,8 @@ draw();
   },()=>{clearTimeout(t);no('No puedo abrir tus libros ahora. Vuelve a entrar en un momento.')});
  }catch{clearTimeout(t);no('No puedo abrir tus libros ahora. Vuelve a entrar en un momento.')}
 })();
-}</script></body></html>
+}</script><script>
+/* al abrir (o volver) mira si hay versión nueva y se actualiza sola, sin tocar los datos */
+{const VER_APP="20261230.2";let ult=0;const libre=()=>!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''),mira=async()=>{if(document.hidden||Date.now()-ult<6e4)return;ult=Date.now();try{const t=await(await fetch(location.pathname,{cache:'reload'})).text(),n=/VER_APP="([\d.]+)"/.exec(t)?.[1];if(!n||n<=VER_APP||!libre())return;let ya;try{ya=sessionStorage.getItem('ver')===n;sessionStorage.setItem('ver',n)}catch{ya=true}if(!ya)location.reload()}catch{}};setTimeout(mira,900);document.addEventListener('visibilitychange',mira)}
+</script>
+</body></html>
